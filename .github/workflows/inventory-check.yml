@@ -1,0 +1,19 @@
+name: Inventory Check (Every 6 Hours)
+
+on:
+  schedule:
+    # Every 6 hours: 00:00, 06:00, 12:00, 18:00 UTC (IST = UTC+5:30)
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Inventory Check
+        run: |
+          curl -s -X POST "${{ secrets.BACKEND_URL }}/api/automaton/inventory-check" \
+            -H "x-abhisilks-alert-secret: ${{ secrets.ABHISILKS_ALERT_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail --max-time 30
+          echo "Inventory check triggered"
