@@ -1,0 +1,43 @@
+name: Test and Lint on PR
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install server deps
+        run: cd server && npm ci
+
+      - name: Syntax check server
+        run: |
+          cd server
+          find . -name "*.js" -not -path "*/node_modules/*" \
+            -exec node --check {} \;
+
+      - name: Install client deps
+        run: cd client && npm ci
+
+      - name: Build client
+        run: cd client && npm run build
+        env:
+          VITE_API_URL: http://localhost:5000
+
+      - name: Check for owner 30% leaks in parent endpoints
+        run: |
+          cd server
+          if grep -r "ownerShare\|owner_share\|yourAccount" \
+            routes/family.js 2>/dev/null; then
+            echo "LEAK DETECTED: owner 30% in parent endpoint"
+            exit 1
+          fi
+          echo "No leaks found"
