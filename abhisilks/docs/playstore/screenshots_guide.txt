@@ -1,0 +1,23 @@
+Play Store Screenshots Guide
+============================
+
+Required: Minimum 2, Maximum 8 screenshots
+Size: 1080 x 1920 px (portrait, 16:9)
+Format: PNG or JPEG
+
+Recommended screenshots (in order):
+1. Home screen — hero banner with featured sarees
+2. Product page — saree detail with zoom and try-on button
+3. Virtual try-on — customer wearing saree
+4. Weaver story — weaver profile with saree
+5. Checkout — simple 3-step checkout with UPI
+6. Order tracking — timeline view
+7. AI chat — customer support in Hindi/Telugu
+8. Wishlist — saved sarees with restock notification
+
+Feature graphic: 1024 x 500 px (PNG/JPEG)
+- AbhiSilks logo + tagline "India's Finest Handwoven Silk Sarees"
+- Background: saree fabric texture in warm silk tones
+
+App icon: 512 x 512 px
+- "A" monogram on gradient background (rainbow colors matching brand)
